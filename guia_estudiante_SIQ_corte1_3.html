@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía del Estudiante — Proyecto ABP Colcerámica | SIQ 2026-2</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+  :root {
+    --petroleum: #0F4C5C;
+    --teal: #2A9D8F;
+    --coral: #E76F51;
+    --lightblue: #8EC9D2;
+    --white: #FFFFFF;
+    --lightgray: #F7F9FB;
+    --darkgray: #374151;
+    --midgray: #6B7280;
+    --border: #E5E7EB;
+    --warning-bg: #FFF7ED;
+    --warning-border: #FDBA74;
+    --success-bg: #F0FDF4;
+    --success-border: #86EFAC;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--white);
+    color: var(--darkgray);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── STICKY NAV ── */
+  nav.sticky-nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--petroleum);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    box-shadow: 0 2px 12px rgba(15,76,92,0.18);
+  }
+  nav.sticky-nav::-webkit-scrollbar { display: none; }
+  nav.sticky-nav a {
+    color: rgba(255,255,255,0.72);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    padding: 14px 16px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav.sticky-nav a:hover {
+    color: var(--white);
+    border-bottom-color: var(--teal);
+  }
+  nav.sticky-nav .nav-brand {
+    color: var(--white);
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin-right: 8px;
+    padding-right: 16px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    white-space: nowrap;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--petroleum) 0%, #1a6478 60%, #2A9D8F 100%);
+    color: var(--white);
+    padding: 64px 2rem 56px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(231,111,81,0.12);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 860px; margin: 0 auto; position: relative; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--lightblue);
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4vw, 42px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 14px;
+    letter-spacing: -0.01em;
+  }
+  .hero h1 span { color: var(--coral); }
+  .hero-sub {
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.8);
+    max-width: 620px;
+    margin-bottom: 32px;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .meta-chip {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 8px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.9);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .meta-chip .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    flex-shrink: 0;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 860px; margin: 0 auto; padding: 0 2rem 80px; }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 48px 0 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section:last-child { border-bottom: none; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  h2 {
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    color: var(--petroleum);
+    margin-bottom: 20px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--petroleum);
+    margin-bottom: 12px;
+    margin-top: 28px;
+  }
+  p { margin-bottom: 14px; color: var(--darkgray); }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── ACCORDION ── */
+  .accordion { margin-top: 8px; }
+  .accordion-item {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: box-shadow .2s;
+  }
+  .accordion-item:hover { box-shadow: 0 2px 10px rgba(15,76,92,0.08); }
+  .accordion-trigger {
+    width: 100%;
+    background: var(--lightgray);
+    border: none;
+    cursor: pointer;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--petroleum);
+    transition: background .2s;
+  }
+  .accordion-trigger:hover { background: #EEF3F5; }
+  .accordion-trigger.open { background: #E8F4F6; }
+  .accordion-icon {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .acc-chevron {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--midgray);
+    transition: transform .25s;
+    flex-shrink: 0;
+  }
+  .accordion-trigger.open .acc-chevron { transform: rotate(180deg); }
+  .accordion-body {
+    display: none;
+    padding: 20px 20px 24px;
+    background: var(--white);
+    border-top: 1px solid var(--border);
+  }
+  .accordion-body.open { display: block; }
+
+  /* ── ROUTE CARDS ── */
+  .routes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 16px;
+  }
+  @media (max-width: 600px) { .routes-grid { grid-template-columns: 1fr; } }
+  .route-card {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    transition: border-color .2s, box-shadow .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .route-card:hover { border-color: var(--teal); box-shadow: 0 2px 12px rgba(42,157,143,0.1); }
+  .route-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--teal);
+  }
+  .route-letter {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--petroleum);
+    margin-bottom: 4px;
+    line-height: 1;
+  }
+  .route-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--petroleum);
+    margin-bottom: 8px;
+  }
+  .route-variable {
+    font-size: 12px;
+    color: var(--midgray);
+    margin-bottom: 8px;
+  }
+  .route-tools {
+    display: flex; flex-wrap: wrap; gap: 4px;
+  }
+  .tool-tag {
+    background: var(--lightgray);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--petroleum);
+    letter-spacing: 0.02em;
+  }
+
+  /* ── DATA TABLE ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-top: 16px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .data-table thead tr {
+    background: var(--petroleum);
+    color: var(--white);
+  }
+  .data-table thead th {
+    padding: 10px 14px;
+    font-weight: 600;
+    text-align: left;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .data-table tbody tr:nth-child(even) { background: var(--lightgray); }
+  .data-table tbody tr:hover { background: #EEF3F5; }
+  .data-table td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+  .data-table tbody tr:last-child td { border-bottom: none; }
+
+  /* ── RUBRIC TABLE ── */
+  .rubric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .rubric-table thead tr { background: var(--petroleum); color: var(--white); }
+  .rubric-table thead th {
+    padding: 10px 10px;
+    font-weight: 600;
+    font-size: 11px;
+    text-align: center;
+    letter-spacing: 0.03em;
+    vertical-align: bottom;
+  }
+  .rubric-table thead th:first-child { text-align: left; }
+  .rubric-table tbody td {
+    padding: 10px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.5;
+    font-size: 12px;
+  }
+  .rubric-table tbody tr:first-child td { border-top: none; }
+  .rubric-table .criterion-name { font-weight: 600; color: var(--petroleum); }
+  .rubric-table .criterion-weight {
+    display: inline-block;
+    background: var(--teal);
+    color: var(--white);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  .level-exc { border-top: 3px solid #16a34a !important; }
+  .level-av { border-top: 3px solid var(--teal) !important; }
+  .level-prog { border-top: 3px solid var(--coral) !important; }
+  .level-ini { border-top: 3px solid #F59E0B !important; }
+  .level-sin { border-top: 3px solid var(--midgray) !important; }
+  .level-header-exc { background: #DCFCE7; color: #15803D; font-weight: 700; text-align: center; }
+  .level-header-av { background: #CCFBF1; color: #0F766E; font-weight: 700; text-align: center; }
+  .level-header-prog { background: #FFF7ED; color: #C2410C; font-weight: 700; text-align: center; }
+  .level-header-ini { background: #FEF9C3; color: #854D0E; font-weight: 700; text-align: center; }
+  .level-header-sin { background: #F3F4F6; color: #6B7280; font-weight: 700; text-align: center; }
+
+  /* ── CALLOUT BOXES ── */
+  .callout {
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .callout-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .callout-body { flex: 1; }
+  .callout-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; }
+  .callout-text { font-size: 13px; line-height: 1.6; }
+  .callout.warning {
+    background: var(--warning-bg);
+    border: 1px solid var(--warning-border);
+  }
+  .callout.warning .callout-title { color: #92400E; }
+  .callout.warning .callout-text { color: #78350F; }
+  .callout.info {
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
+  }
+  .callout.info .callout-title { color: #1D4ED8; }
+  .callout.info .callout-text { color: #1E3A5F; }
+  .callout.success {
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+  }
+  .callout.success .callout-title { color: #166534; }
+  .callout.success .callout-text { color: #14532D; }
+  .callout.critical {
+    background: #FFF1F2;
+    border: 1px solid #FDA4AF;
+  }
+  .callout.critical .callout-title { color: #9F1239; }
+  .callout.critical .callout-text { color: #881337; }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; margin-top: 12px; }
+  .checklist li {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 14px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+    background: var(--lightgray);
+    border: 1px solid transparent;
+    transition: border-color .15s;
+    cursor: pointer;
+  }
+  .checklist li:hover { border-color: var(--teal); }
+  .checklist li input[type="checkbox"] {
+    width: 18px; height: 18px;
+    accent-color: var(--teal);
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .checklist li label {
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1.5;
+  }
+  .checklist li.checked { background: var(--success-bg); border-color: var(--success-border); }
+  .checklist li.checked label { text-decoration: line-through; color: var(--midgray); }
+
+  /* ── STEP LIST ── */
+  .steps { list-style: none; margin-top: 16px; }
+  .steps li {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: var(--petroleum);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 13px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-weight: 600; font-size: 14px; color: var(--petroleum); margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: var(--midgray); }
+
+  /* ── TIMELINE ── */
+  .timeline { margin-top: 16px; }
+  .timeline-item {
+    display: flex; gap: 16px; align-items: flex-start;
+    padding-bottom: 20px;
+    position: relative;
+  }
+  .timeline-item:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 15px; top: 34px;
+    width: 2px;
+    height: calc(100% - 14px);
+    background: var(--border);
+  }
+  .timeline-dot {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    border: 2px solid var(--teal);
+    background: var(--white);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 12px;
+    color: var(--teal);
+    font-weight: 700;
+    z-index: 1;
+  }
+  .timeline-dot.active {
+    background: var(--teal);
+    color: var(--white);
+  }
+  .timeline-date { font-size: 11px; font-weight: 600; color: var(--coral); margin-bottom: 2px; }
+  .timeline-event { font-size: 14px; font-weight: 600; color: var(--petroleum); margin-bottom: 2px; }
+  .timeline-note { font-size: 12px; color: var(--midgray); }
+
+  /* ── ERROR TABLE ── */
+  .error-table { margin-top: 16px; }
+  .error-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+  @media (max-width: 600px) { .error-row { grid-template-columns: 1fr; } }
+  .error-bad {
+    padding: 12px 16px;
+    background: #FFF1F2;
+    border-right: 1px solid var(--border);
+  }
+  .error-good {
+    padding: 12px 16px;
+    background: var(--success-bg);
+  }
+  .error-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .error-bad .error-label { color: #9F1239; }
+  .error-good .error-label { color: #166534; }
+  .error-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 4px;
+    padding: 8px 16px 0;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--midgray);
+  }
+  @media (max-width: 600px) { .error-header { display: none; } }
+
+  /* ── FAQ ── */
+  .faq-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+  .faq-q {
+    padding: 14px 18px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--petroleum);
+    cursor: pointer;
+    background: var(--lightgray);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px;
+    transition: background .2s;
+  }
+  .faq-q:hover { background: #EEF3F5; }
+  .faq-q .faq-toggle { font-size: 18px; color: var(--teal); flex-shrink: 0; transition: transform .2s; }
+  .faq-q.open .faq-toggle { transform: rotate(45deg); }
+  .faq-a {
+    display: none;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--darkgray);
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+  .faq-a.open { display: block; }
+
+  /* ── VERIFICATION BOX ── */
+  .verification-box {
+    background: var(--petroleum);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-top: 24px;
+  }
+  .verification-box h3 { color: var(--white); margin-top: 0; }
+  .verification-box .v-question {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.6;
+    margin: 12px 0;
+    color: rgba(255,255,255,0.95);
+  }
+  .verification-box p { color: rgba(255,255,255,0.8); font-size: 13px; }
+
+  /* ── PROGRESS TRACKER ── */
+  .progress-bar-wrap { margin-bottom: 28px; }
+  .progress-label {
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-weight: 600; color: var(--midgray);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--lightblue));
+    border-radius: 99px;
+    width: 0%;
+    transition: width .4s ease;
+  }
+
+  /* ── SCORE BANDS ── */
+  .score-bands {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px;
+  }
+  .score-band {
+    flex: 1; min-width: 80px;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .score-band .sb-score { font-size: 16px; font-weight: 800; display: block; }
+  .score-band .sb-label { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; }
+  .sb-exc { background: #DCFCE7; color: #15803D; }
+  .sb-av { background: #CCFBF1; color: #0F766E; }
+  .sb-prog { background: #FFF7ED; color: #C2410C; }
+  .sb-ini { background: #FEF9C3; color: #854D0E; }
+  .sb-sin { background: #F3F4F6; color: #6B7280; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--petroleum);
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+    padding: 28px 2rem;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  footer strong { color: var(--white); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 1rem 36px; }
+    main { padding: 0 1rem 60px; }
+    .rubric-table { font-size: 11px; }
+    .rubric-table thead th, .rubric-table tbody td { padding: 7px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="sticky-nav">
+  <span class="nav-brand">SIQ 2026-2</span>
+  <a href="#intro">El Proyecto</a>
+  <a href="#rutas">Rutas</a>
+  <a href="#corte1">Corte 1</a>
+  <a href="#rubrica">Rúbrica</a>
+  <a href="#errores">Errores</a>
+  <a href="#cronograma">Cronograma</a>
+  <a href="#faq">FAQ</a>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">📋 Guía del Estudiante · Corte 1</div>
+    <h1>Proyecto ABP <span>Colcerámica</span></h1>
+    <p class="hero-sub">Diagnóstico del proceso y declaración de ruta — Primer corte del semestre. Tu equipo analizará un problema real de manufactura cerámica y argumentará técnicamente la ruta de solución más prometedora.</p>
+    <div class="hero-meta">
+      <div class="meta-chip"><span class="dot"></span>Seminario de Ingeniería Química · 013442</div>
+      <div class="meta-chip"><span class="dot"></span>Semestre 2026-2 · VI semestre</div>
+      <div class="meta-chip"><span class="dot"></span>Empresa aliada: Colcerámica S.A.S. (Grupo Corona)</div>
+      <div class="meta-chip"><span class="dot"></span>Entrega: 28 de agosto de 2026</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 1. PRESENTACIÓN DEL PROYECTO              -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="intro">
+    <div class="section-label">01 · Presentación</div>
+    <h2>¿Qué es este proyecto y por qué importa?</h2>
+
+    <p>Este semestre vas a trabajar en un problema real de ingeniería que Colcerámica S.A.S. (Grupo Corona, Planta Madrid) no ha resuelto: un porcentaje de fisura significativamente mayor en referencias brillantes que en mates.</p>
+
+    <p>El propósito no es que te conviertas en experto en cerámica. Lo que importa es que apliques correctamente las <strong>herramientas de ingeniería que verás en este semestre</strong> (BFD, PFD, Ishikawa, DOFA, HAZOP, estimación de costos, mejora continua) para entender un problema complejo y proponer una solución técnicamente fundamentada.</p>
+
+    <h3>El problema de Colcerámica</h3>
+    <p>La Planta Madrid de Colcerámica produce baldosas cerámicas esmaltadas. Los análisis internos revelan que las referencias <strong>brillantes</strong> presentan cerca de 5% de fisura como mediana, versus apenas 1.5% en las mates — una diferencia estadísticamente significativa (prueba T: p = 0.002, n = 78). Esto importa porque el 60% de la producción es brillante y las referencias brillantes tienen mayor valor en el mercado.</p>
+    <p>El tipo de daño es consistente: rajado que inicia desde el esmalte y se detecta post-horno. Todas las referencias brillantes presentan el problema.</p>
+
+    <h3>Datos clave que recibirán los equipos</h3>
+    <div class="data-table" style="display:block; overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr>
+          <th>Dato</th><th>Brillante</th><th>Mate</th><th>Significancia</th>
+        </tr></thead>
+        <tbody>
+          <tr><td>% de fisura (mediana)</td><td>~5%</td><td>~1.5%</td><td>p = 0.002, n = 78 </td></tr>
+          <tr><td>Coeficiente de dilatación térmica</td><td>79.54</td><td>83.42</td><td>Diferencia: 3.88 puntos</td></tr>
+          <tr><td>Espesor de capa de esmalte</td><td>15 g/baldosa</td><td>15 g/baldosa</td><td>Idéntico</td></tr>
+          <tr><td>Método de aplicación</td><td>Campana</td><td>Campana</td><td>Idéntico</td></tr>
+          <tr><td>Temperatura zona S23–S27 (cocción)</td><td>Ver FT-57</td><td>Ver FT-55</td><td>Diferencia ~10°C</td></tr>
+          <tr><td>Temperatura zona S31 (enfriamiento)</td><td>Ver FT-57</td><td>Ver FT-55</td><td>−30°C brillante vs mate</td></tr>
+          <tr><td>Temperatura zona S32 (enfriamiento)</td><td>Ver FT-57</td><td>Ver FT-55</td><td>−50°C brillante vs mate</td></tr>
+          <tr><td>Participación en producción</td><td>60%</td><td>40%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warning">
+        <div class="callout-text">Cualquier propuesta que se pueda aplicar a <em>cualquier empresa cerámica</em> sin considerar los datos específicos de Colcerámica recibe como máximo nivel <strong>Progresivo</strong> Tus diagramas y argumentos deben tener en cuenta los datos reales.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 2. CONTEXTO DEL PROYECTO: RUTAS          -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="rutas">
+    <div class="section-label">02 · Contexto del Proyecto</div>
+    <h2>Estructura del proyecto: un problema, cinco rutas</h2>
+
+    <p>Los cinco equipos trabajan el <strong>mismo problema</strong> de Colcerámica, pero cada uno elige y defiende una ruta de solución diferente. En la <strong>Semana 1 (24 de julio)</strong> todos los equipos declaran su ruta.</p>
+
+    <div class="callout success">
+      <div class="callout-icon">📌</div>
+      <div class="callout-body">
+        <div class="callout-title">Declaración de ruta — Semana 1</div>
+        <div class="callout-text">El 24 de julio todos los equipos declaran su ruta. Una vez registrada, esa ruta es la que guía todo el semestre. El Ishikawa del Corte 1 debe respaldar esa elección.</div>
+      </div>
+    </div>
+
+    <div class="routes-grid">
+      <div class="route-card">
+        <div class="route-letter">A</div>
+        <div class="route-title">Formulación del esmalte</div>
+        <div class="route-variable">Variable central: composición del esmalte brillante y compatibilidad con el sustrato</div>
+        <div class="route-tools">
+          <span class="tool-tag">DOFA</span><span class="tool-tag">PESTAL</span><span class="tool-tag">HAZOP</span><span class="tool-tag">Costos</span>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-letter">B</div>
+        <div class="route-title">Curva de cocción (zonas calientes)</div>
+        <div class="route-variable">Variable central: temperaturas máximas en zonas S23–S27</div>
+        <div class="route-tools">
+          <span class="tool-tag">BFD</span><span class="tool-tag">PFD</span><span class="tool-tag">HAZOP</span><span class="tool-tag">Six Sigma</span>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-letter">C</div>
+        <div class="route-title">Aplicación del esmalte</div>
+        <div class="route-variable">Variable central: uniformidad de la capa aplicada por campana</div>
+        <div class="route-tools">
+          <span class="tool-tag">BFD</span><span class="tool-tag">PFD</span><span class="tool-tag">DOFA</span><span class="tool-tag">Kaizen</span>
+        </div>
+      </div>
+      <div class="route-card">
+        <div class="route-letter">D</div>
+        <div class="route-title">Interacción esmalte-sustrato</div>
+        <div class="route-variable">Variable central: compatibilidad entre coeficientes de dilatación</div>
+        <div class="route-tools">
+          <span class="tool-tag">DOFA</span><span class="tool-tag">PESTAL</span><span class="tool-tag">HAZOP</span><span class="tool-tag">Costos</span>
+        </div>
+      </div>
+      <div class="route-card" style="grid-column: span 1;">
+        <div class="route-letter">E</div>
+        <div class="route-title">Perfil de enfriamiento post-horno</div>
+        <div class="route-variable">Variable central: velocidad de enfriamiento en zonas S29–S32</div>
+        <div class="route-tools">
+          <span class="tool-tag">BFD</span><span class="tool-tag">PFD</span><span class="tool-tag">HAZOP</span><span class="tool-tag">TPM</span><span class="tool-tag">Six Sigma</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 3. QUÉ DEBEN ENTREGAR — CORTE 1          -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="corte1">
+    <div class="section-label">03 · Corte 1</div>
+    <h2>¿Qué deben entregar el 28 de agosto?</h2>
+
+    <p>La Entrega 1 vale el <strong>25% del proyecto</strong>. Es un documento grupal que demuestra que el equipo entiende el problema real de Colcerámica, puede construir los diagramas de ingeniería correctamente con datos reales, y tiene una argumentación técnica sólida para la ruta que eligieron.</p>
+
+    <h3>Objetivo de la entrega</h3>
+    <p>Que cada equipo demuestre comprensión del problema real de Colcerámica, construya el BFD del proceso actual con datos reales de la empresa, elabore un Diagrama de Ishikawa (6M) con trazabilidad a los datos de Colcerámica, y argumente con evidencia técnica por qué la ruta elegida es la más prometedora para resolver el problema.</p>
+
+    <h3>Los 5 componentes que debe tener el documento</h3>
+
+    <div class="accordion">
+
+      <!-- Componente 1 -->
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#EFF6FF; color:#1D4ED8;">📊</div>
+          <span>Componente 1 — Contextualización del problema con datos reales</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>Presenta el problema de Colcerámica usando los datos reales que te entregaron.</p>
+          <ul style="margin: 8px 0 0 20px; line-height: 2;">
+            <li>El porcentaje de fisura en brillantes vs mates</li>
+            <li>Donde se identifica el problema</li>
+            <li>El volumen de producción para cada referencia y su impacto económico</li>
+            <li>La tendencia creciente en el costo de rotura </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Componente 2 -->
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#F0FDF4; color:#16A34A;">🔷</div>
+          <span>Componente 2 — BFD del proceso</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>Construye el <strong>Diagrama de Bloques (BFD)</strong> del proceso real de Colcerámica / Planta Madrid, desde la mezcla de materias primas hasta el empaque del producto terminado.</p>
+          <p><strong>Requisito crítico:</strong> el BFD debe <em>señalar explícitamente</em> dónde se detecta la rotura.</p>
+          <div class="callout info" style="margin-top:12px;">
+            <div class="callout-icon">💡</div>
+            <div class="callout-body">
+              <div class="callout-title">Convenciones obligatorias</div>
+              <div class="callout-text">Bloques etiquetados con el nombre de la etapa, flechas de flujo con dirección clara, referencia a la Planta Madrid, y marcación explícita del punto de detección de rotura.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Componente 3 -->
+             <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#FFF7ED; color:#C2410C;">🌿</div>
+          <span>Componente 3 — Diagrama de Ishikawa (6M) con datos reales de Colcerámica</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>El Diagrama de Ishikawa (causa-efecto) es la herramienta central de la Entrega 1. Su función es analizar las causas del problema para <strong>sostener la elección de ruta</strong>.</p>
+          <p>Usa la estructura de <strong>6M: Método, Máquina, Material, Mano de obra, Medición, Medio ambiente.</strong></p>
+          <div class="callout critical" style="margin-top:12px;">
+            <div class="callout-icon">🚨</div>
+            <div class="callout-body">
+              <div class="callout-title">Requisito sin excepción</div>
+              <div class="callout-text">El Ishikawa debe citar datos reales de Colcerámica en <strong>al menos dos ramas</strong>. Un Ishikawa con causas genéricas de la industria <strong>cae automáticamente en nivel Progresivo</strong>.</div>
+            </div>
+          </div>
+          <p style="margin-top:12px;">La rama del Ishikawa que identifiques como <em>causa más probable</em> debe ser el puente directo hacia la ruta que eligieron.</p>
+        </div>
+      </div>
+
+      <!-- Componente 4 -->
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#F5F3FF; color:#7C3AED;">🧭</div>
+          <span>Componente 4 — Declaración de ruta con argumentación (producto de mayor peso)</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>Declaren con claridad cuál es la ruta del equipo y argumenten con <strong>mínimo 3 razones</strong> a partir de:</p>
+          <ul style="margin: 8px 0 0 20px; line-height: 2;">
+            <li>Causas identificadas en <em>su propio</em> Ishikawa</li>
+            <li>Datos reales de Colcerámica (coeficientes, fichas técnicas, % de fisura)</li>
+          </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Componente 5 -->
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#FFF1F2; color:#BE123C;">🔬</div>
+          <span>Componente 5 — Hipótesis falsable de trabajo</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>Formulen una hipótesis de trabajo usando el <strong>formato obligatorio</strong>:</p>
+          <div style="background:var(--lightgray); border-left:3px solid var(--petroleum); padding:14px 16px; border-radius:0 8px 8px 0; margin:12px 0; font-family: monospace; font-size:13px; color: var(--petroleum);">
+            "Si se modifica [<em>variable</em>] en la etapa de [<em>etapa del proceso</em>], entonces el porcentaje de fisura/rotura en referencias brillantes se reducirá porque [<em>mecanismo técnico esperado</em>]."
+          </div>
+          <p>La hipótesis debe derivarse <em>explícitamente</em> de la rama más crítica del Ishikawa.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Componente 6 -->
+      <div class="accordion-item">
+        <button class="accordion-trigger" onclick="toggleAccordion(this)">
+          <div class="accordion-icon" style="background:#ECFDF5; color:#065F46;">📈</div>
+          <span>Componente adicional — Estudio de mercado acotado</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="accordion-body">
+          <p>Presenta la posición de las referencias brillantes en el portafolio de Colcerámica y en el mercado colombiano. Los puntos mínimos que debe cubrir:</p>
+          <ul style="margin: 8px 0 0 20px; line-height: 2;">
+            <li>Tamaño del mercado y segmento de las referencias brillantes</li>
+            <li>Posición de las brillantes en el portafolio de Colcerámica</li>
+            <li>El impacto económico del 5% de fisura sobre ese volumen</li>
+            <li>Tendencias relevantes del mercado cerámico colombiano</li>
+          </ul>
+          <p style="margin-top:8px;">Como adicional, anticipen qué herramientas del syllabus (DOFA, HAZOP, PFD, costos) serán más relevantes para <em>su ruta específica</em> para la entrega 2, y argumenten por qué.</p>
+        </div>
+      </div>
+
+    </div><!-- end accordion -->
+
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 4. RÚBRICA DE EVALUACIÓN                  -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="rubrica">
+    <div class="section-label">04 · Rúbrica de Evaluación</div>
+    <h2>¿Cómo se califica la Entrega 1?</h2>
+
+    <p>La nota es grupal. La escala de niveles es:</p>
+    <div class="score-bands">
+      <div class="score-band sb-exc"><span class="sb-score">5.0</span><span class="sb-label">Excelente</span></div>
+      <div class="score-band sb-av"><span class="sb-score">3.75–4.9</span><span class="sb-label">Avanzado</span></div>
+      <div class="score-band sb-prog"><span class="sb-score">2.5–3.74 </span><span class="sb-label">Progresivo</span></div>
+      <div class="score-band sb-ini"><span class="sb-score">1.25–2.49</span><span class="sb-label">Inicial</span></div>
+      <div class="score-band sb-sin"><span class="sb-score">0</span><span class="sb-label">Sin evidencia</span></div>
+    </div>
+
+    <div style="overflow-x:auto; margin-top:24px;">
+    <table class="rubric-table">
+      <thead>
+        <tr>
+          <th style="width:22%; min-width:140px;">Criterio</th>
+          <th style="width:7%;">Peso</th>
+          <th class="level-header-exc" style="width:15%;">Excelente<br>5.0</th>
+          <th class="level-header-av" style="width:15%;">Avanzado<br>3.75–4.9</th>
+          <th class="level-header-prog" style="width:15%;">Progresivo <br>2.5–3.74</th>
+          <th class="level-header-ini" style="width:13%;">Inicial<br>1.25–2.49</th>
+          <th class="level-header-sin" style="width:13%;">Sin evidencia<br>0</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="criterion-name">1. Calidad de la argumentación — Ruta derivada del Ishikawa</span><br><span class="criterion-weight">30%</span></td>
+          <td style="text-align:center; font-weight:700;">30%</td>
+          <td class="level-exc">La elección de ruta surge explícitamente del Ishikawa. ≥3 razones trazadas a causas del diagrama y a datos reales de Colcerámica. La conexión Ishikawa → ruta → hipótesis es explícita y coherente.</td>
+          <td class="level-av">La ruta está vinculada al Ishikawa con 2 razones sólidas, aunque una es parcialmente genérica.</td>
+          <td class="level-prog">La ruta se declara pero el Ishikawa y la argumentación son mayoritariamente genéricos.</td>
+          <td class="level-ini">Ruta declarada sin conexión con el Ishikawa ni con los datos de Colcerámica.</td>
+          <td class="level-sin">No se declara ruta o no hay argumentación.</td>
+        </tr>
+        <tr>
+          <td><span class="criterion-name">2. Aplicación de herramientas — BFD e Ishikawa (6M)</span><br><span class="criterion-weight">25%</span></td>
+          <td style="text-align:center; font-weight:700;">25%</td>
+          <td class="level-exc">BFD refleja el proceso real de Colcerámica (materias primas hasta producto terminado) y señala el punto donde se da el problema. Ishikawa en 6M con datos reales en ≥2 ramas.</td>
+          <td class="level-av">BFD e Ishikawa metodológicamente correctos pero con algunos datos genéricos en lugar de datos reales de la empresa.</td>
+          <td class="level-prog">BFD e Ishikawa presentes pero genéricos — podrían aplicar a cualquier proceso cerámico sin conocer la Planta Madrid.</td>
+          <td class="level-ini">BFD o Ishikawa incompletos o con errores metodológicos en la estructura de la herramienta.</td>
+          <td class="level-sin">No hay BFD ni Ishikawa, o son ininteligibles.</td>
+        </tr>
+        <tr>
+          <td><span class="criterion-name">3. Rigor en la aplicación — Hipótesis derivada del análisis</span><br><span class="criterion-weight">20%</span></td>
+          <td style="text-align:center; font-weight:700;">20%</td>
+          <td class="level-exc">Hipótesis falsable con formato correcto (variable → etapa → mecanismo técnico) y derivada explícitamente de la rama más crítica del Ishikawa.</td>
+          <td class="level-av">Hipótesis plausible y relacionada con el Ishikawa pero imprecisa en la variable o en el mecanismo.</td>
+          <td class="level-prog">Hipótesis existe pero no se conecta con el Ishikawa o no es falsable.</td>
+          <td class="level-ini">Enunciado que intenta ser hipótesis pero no cumple condición mínima de falsabilidad ni vínculo con la ruta.</td>
+          <td class="level-sin">No hay hipótesis o es ilegible.</td>
+        </tr>
+        <tr>
+          <td><span class="criterion-name">4. Creatividad — Estudio de mercado y anticipación de herramientas E2</span><br><span class="criterion-weight">15%</span></td>
+          <td style="text-align:center; font-weight:700;">15%</td>
+          <td class="level-exc">
+            Estudio de mercado conecta el segmento brillante con el impacto económico del problema. El equipo anticipa qué herramientas del syllabus serán más relevantes para su ruta específica y argumenta por qué.</td>
+          <td class="level-av">Estudio de mercado pertinente con datos sobre referencias brillantes. El equipo menciona herramientas de E2 sin conectarlas específicamente con su ruta.</td>
+          <td class="level-prog">Estudio de mercado genérico sobre la industria cerámica en Colombia sin conexión con el problema de Colcerámica.</td>
+          <td class="level-ini">Estudio de mercado mínimo. Mención superficial de herramientas sin conexión con la ruta.</td>
+          <td class="level-sin">No hay estudio de mercado ni anticipación de herramientas.</td>
+        </tr>
+        <tr>
+          <td><span class="criterion-name">5. Presentación y forma</span><br><span class="criterion-weight">10%</span></td>
+          <td style="text-align:center; font-weight:700;">10%</td>
+          <td class="level-exc">Documento estructurado. Lenguaje técnico preciso. BFD e Ishikawa legibles con etiquetas, convenciones y referencias correctas. Sin errores ortográficos.</td>
+          <td class="level-av">Estructura clara con errores menores de forma. Diagramas legibles con etiquetado incompleto.</td>
+          <td class="level-prog">Estructura inconsistente o diagramas ilegibles que dificultan la evaluación del contenido.</td>
+          <td class="level-ini">Documento desorganizado. Diagramas ininteligibles. Errores graves de forma.</td>
+          <td class="level-sin">No hay documento o es ilegible.</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════ -->
+  <!-- 5. VERIFICACIÓN INDIVIDUAL                -->
+  <!-- ══════════════════════════════════════════ -->
+  <section id="verificacion">
+    <div class="section-label">05 · Verificación Individual</div>
+    <h2>Verificación oral — Semana 6</h2>
+    <p>Después de la entrega grupal, en la <strong>Semana 6</strong>, la docente hará una pregunta oral individual a cada estudiante. Sin preparación previa, 2–3 minutos por persona.</p>
+
+    <div class="callout warning" style="margin-top:20px;">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-body">
+        <div class="callout-title">Lo que esto implica para ti</div>
+        <div class="callout-text">No basta con que alguien en tu equipo construyera el Ishikawa. Tú debes poder explicar las ramas, los datos de la empresa que citan, y cómo llegaron a la ruta elegida. Cada integrante del equipo debe entender el documento completo.</div>
+      </div>
+    </div>
+
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Guía del Estudiante — Corte 1 · Seminario de Ingeniería Química (013442)</strong><br>
+  Proyecto ABP Colcerámica · Semestre 2026-2 · Universidad de La Sabana<br>
+  Departamento de Procesos Químicos y Biotecnológicos<br>
+  Docente: María Angélica Galezzo Martínez · Ing. Química · Dr. en Ingeniería<br>
+  <span style="color: rgba(255,255,255,0.35); font-size:11px;">Versión 1.0 · Julio 2026 · Para uso estudiantil</span>
+</footer>
+
+<script>
+  // Accordion
+  function toggleAccordion(btn) {
+    const body = btn.nextElementSibling;
+    const isOpen = btn.classList.contains('open');
+    // close all
+    document.querySelectorAll('.accordion-trigger.open').forEach(b => {
+      b.classList.remove('open');
+      b.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      btn.classList.add('open');
+      body.classList.add('open');
+    }
+  }
+
+  // FAQ
+  function toggleFaq(q) {
+    const a = q.nextElementSibling;
+    const isOpen = q.classList.contains('open');
+    document.querySelectorAll('.faq-q.open').forEach(x => {
+      x.classList.remove('open');
+      x.nextElementSibling.classList.remove('open');
+    });
+    if (!isOpen) {
+      q.classList.add('open');
+      a.classList.add('open');
+    }
+  }
+
+  // Checklist + Progress
+  function toggleCheck(li) {
+    li.classList.toggle('checked');
+    const cb = li.querySelector('input[type="checkbox"]');
+    if (cb) cb.checked = li.classList.contains('checked');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const total = document.querySelectorAll('#checklist li').length;
+    const done = document.querySelectorAll('#checklist li.checked').length;
+    document.getElementById('progress-count').textContent = done + ' / ' + total;
+    document.getElementById('progress-fill').style.width = (done / total * 100) + '%';
+  }
+
+  // Smooth nav
+  document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+</body>
+</html>
